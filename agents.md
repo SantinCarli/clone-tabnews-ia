@@ -17,6 +17,9 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: sobe o build de produção
+- `npm run lint`: verifica o código com ESLint
+- `npm run format`: formata os arquivos com Prettier
+- `npm run format:check`: verifica se os arquivos estão formatados
 
 ## Convenções
 
