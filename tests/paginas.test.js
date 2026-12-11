@@ -8,7 +8,9 @@ describe("Página inicial", () => {
     const html = await resposta.text();
 
     expect(resposta.status).toBe(200);
-    expect(html).toContain("Em Construção");
+    // Verifica o <h1>, e não o HTML inteiro, porque o <title> definido em
+    // app/layout.js também contém "Em Construção".
+    expect(html).toMatch(/<h1[^>]*>Em Construção<\/h1>/);
   });
 });
 
