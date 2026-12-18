@@ -1,8 +1,42 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
+import { Client } from "pg";
 
 const TEMPO_LIMITE_PARA_SUBIR_MS = 60_000;
+
+// O `next start` roda em modo de produção e não lê o .env.development,
+// então as credenciais do banco local são carregadas aqui e herdadas pelo
+// servidor e pelos testes.
+process.loadEnvFile(".env.development");
+
+async function aguardarBanco() {
+  const prazo = Date.now() + TEMPO_LIMITE_PARA_SUBIR_MS;
+
+  while (Date.now() < prazo) {
+    const client = new Client({
+      host: process.env.POSTGRES_HOST,
+      port: Number(process.env.POSTGRES_PORT),
+      user: process.env.POSTGRES_USER,
+      password: process.env.POSTGRES_PASSWORD,
+      database: process.env.POSTGRES_DB,
+    });
+
+    try {
+      await client.connect();
+      await client.query("SELECT 1;");
+      return;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    } finally {
+      await client.end().catch(() => {});
+    }
+  }
+
+  throw new Error(
+    `O banco de dados não respondeu em ${TEMPO_LIMITE_PARA_SUBIR_MS / 1000} segundos.`,
+  );
+}
 
 function buscarPortaLivre() {
   return new Promise((resolve, reject) => {
@@ -51,6 +85,8 @@ function desligarServidor(processo) {
 }
 
 export default async function iniciarServidor({ provide }) {
+  await aguardarBanco();
+
   const porta = await buscarPortaLivre();
   const urlBase = `http://127.0.0.1:${porta}`;
 
