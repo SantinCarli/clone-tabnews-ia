@@ -34,3 +34,9 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - Toda rota (páginas e endpoints em `app/api`) precisa de um teste E2E em `tests/` que acesse o servidor de verdade via HTTP (`inject("urlBase")`), sem mocks. Rotas que usam o banco devem ser testadas contra o PostgreSQL de verdade.
 - Testes de endpoints da API ficam em `tests/api/<versão>/<rota>/<método>.test.js` (por exemplo, `tests/api/v1/status/get.test.js`).
 - `npm test` sobe o PostgreSQL, faz o build, sobe o servidor de produção, roda os testes e desliga o servidor ao final.
+
+## Fluxo de trabalho (GitHub Flow)
+
+- Siga o GitHub Flow: todo trabalho é feito em uma branch criada a partir da `main` e integrado via Pull Request.
+- Antes de criar a branch, atualize a `main` local (`git checkout main && git pull`) e só então crie a nova branch a partir dela.
+- Depois que a PR for mergeada, apague a branch local (`git branch -d <branch>`) e a remota (`git push origin --delete <branch>`), e volte para a `main` atualizada.
