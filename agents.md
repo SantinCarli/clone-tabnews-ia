@@ -39,4 +39,5 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 
 - Siga o GitHub Flow: todo trabalho é feito em uma branch criada a partir da `main` e integrado via Pull Request.
 - Antes de criar a branch, atualize a `main` local (`git checkout main && git pull`) e só então crie a nova branch a partir dela.
+- Faça o merge com `gh pr merge <número> --merge --auto`, para que o GitHub mergeie automaticamente assim que todas as verificações passarem. Não use `--admin` para burlar a proteção da `main`.
 - Depois que a PR for mergeada, apague a branch local (`git branch -d <branch>`) e a remota (`git push origin --delete <branch>`), e volte para a `main` atualizada.
